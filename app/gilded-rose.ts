@@ -20,48 +20,64 @@ const MAX_QUALITY = 50;
 const BACKSTAGE_SECOND_BONUS_SELL_IN_THRESHOLD = 11;
 const BACKSTAGE_THIRD_BONUS_SELL_IN_THRESHOLD = 6;
 
-export class GildedRose {
-  items: Array<Item>;
-
-  constructor(items = [] as Array<Item>) {
-    this.items = items;
-  }
-
-  updateQuality() {
-    this.items.forEach((item) => this.updateItem(item));
-    return this.items;
-  }
-
-  private updateItem(item: Item): void {
-    if (this.qualityIncreasesWithAge(item)) {
-      this.increaseQuality(item);
-      if (this.isBackstagePass(item)) {
-        this.applyBackstageBonus(item);
-      }
-    } else {
-      this.decreaseQuality(item);
-    }
-
-    if (!this.isSulfuras(item)) {
-      item.sellIn = item.sellIn - 1;
-    }
-
+abstract class ItemUpdater {
+  update(item: Item): void {
+    this.updateQuality(item);
+    this.updateSellIn(item);
     if (this.isExpired(item)) {
-      this.applyExpiredItemBehaviour(item);
+      this.updateExpiredQuality(item);
     }
   }
 
-  private applyExpiredItemBehaviour(item: Item): void {
-    if (this.isBackstagePass(item)) {
-      item.quality = MIN_QUALITY;
-    } else if (this.isAgedBrie(item)) {
-      this.increaseQuality(item);
-    } else {
-      this.decreaseQuality(item);
+  protected abstract updateQuality(item: Item): void;
+
+  protected abstract updateExpiredQuality(item: Item): void;
+
+  protected updateSellIn(item: Item): void {
+    item.sellIn = item.sellIn - 1;
+  }
+
+  protected increaseQuality(item: Item): void {
+    if (item.quality < MAX_QUALITY) {
+      item.quality = item.quality + 1;
     }
   }
 
-  private applyBackstageBonus(item: Item): void {
+  protected decreaseQuality(item: Item): void {
+    if (item.quality > MIN_QUALITY) {
+      item.quality = item.quality - 1;
+    }
+  }
+
+  private isExpired(item: Item): boolean {
+    return item.sellIn < 0;
+  }
+}
+
+class NormalItemUpdater extends ItemUpdater {
+  protected updateQuality(item: Item): void {
+    this.decreaseQuality(item);
+  }
+
+  protected updateExpiredQuality(item: Item): void {
+    this.decreaseQuality(item);
+  }
+}
+
+class AgedBrieUpdater extends ItemUpdater {
+  protected updateQuality(item: Item): void {
+    this.increaseQuality(item);
+  }
+
+  protected updateExpiredQuality(item: Item): void {
+    this.increaseQuality(item);
+  }
+}
+
+class BackstagePassUpdater extends ItemUpdater {
+  protected updateQuality(item: Item): void {
+    this.increaseQuality(item);
+
     if (item.sellIn < BACKSTAGE_SECOND_BONUS_SELL_IN_THRESHOLD) {
       this.increaseQuality(item);
     }
@@ -70,38 +86,46 @@ export class GildedRose {
     }
   }
 
-  private increaseQuality(item: Item): void {
-    if (item.quality < MAX_QUALITY) {
-      item.quality = item.quality + 1;
-    }
+  protected updateExpiredQuality(item: Item): void {
+    item.quality = MIN_QUALITY;
+  }
+}
+
+class SulfurasUpdater extends ItemUpdater {
+  protected updateQuality(_item: Item): void {}
+
+  protected updateExpiredQuality(_item: Item): void {}
+
+  protected updateSellIn(_item: Item): void {}
+}
+
+const NORMAL_ITEM_UPDATER = new NormalItemUpdater();
+const AGED_BRIE_UPDATER = new AgedBrieUpdater();
+const BACKSTAGE_PASS_UPDATER = new BackstagePassUpdater();
+const SULFURAS_UPDATER = new SulfurasUpdater();
+
+function updaterFor(item: Item): ItemUpdater {
+  switch (item.name) {
+    case AGED_BRIE:
+      return AGED_BRIE_UPDATER;
+    case BACKSTAGE_PASSES:
+      return BACKSTAGE_PASS_UPDATER;
+    case SULFURAS:
+      return SULFURAS_UPDATER;
+    default:
+      return NORMAL_ITEM_UPDATER;
+  }
+}
+
+export class GildedRose {
+  items: Array<Item>;
+
+  constructor(items = [] as Array<Item>) {
+    this.items = items;
   }
 
-  private decreaseQuality(item: Item): void {
-    if (this.isSulfuras(item)) {
-      return;
-    }
-    if (item.quality > MIN_QUALITY) {
-      item.quality = item.quality - 1;
-    }
-  }
-
-  private qualityIncreasesWithAge(item: Item): boolean {
-    return this.isAgedBrie(item) || this.isBackstagePass(item);
-  }
-
-  private isExpired(item: Item): boolean {
-    return item.sellIn < 0;
-  }
-
-  private isAgedBrie(item: Item): boolean {
-    return item.name === AGED_BRIE;
-  }
-
-  private isBackstagePass(item: Item): boolean {
-    return item.name === BACKSTAGE_PASSES;
-  }
-
-  private isSulfuras(item: Item): boolean {
-    return item.name === SULFURAS;
+  updateQuality() {
+    this.items.forEach((item) => updaterFor(item).update(item));
+    return this.items;
   }
 }
