@@ -8,6 +8,7 @@
     "pretest": "rimraf app/**/*.js test/**/*.js",
     "test:jest": "jest",
     "test:jest:watch": "jest --watchAll",
+    "golden:generate": "ts-node test/jest/golden-master-generate.ts",
     "test:mocha": "nyc mocha",
     "test:vitest": "vitest --coverage"
   },

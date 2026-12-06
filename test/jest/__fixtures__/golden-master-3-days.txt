@@ -1,0 +1,186 @@
+=== scenario: articles normaux ===
+-------- day 0 --------
+name, sellIn, quality
++5 Dexterity Vest, 10, 20
+Elixir of the Mongoose, 5, 7
+Normal item expiring soon, 1, 10
+Normal item already expired, 0, 10
+Normal item at zero quality, 3, 0
+
+-------- day 1 --------
+name, sellIn, quality
++5 Dexterity Vest, 9, 19
+Elixir of the Mongoose, 4, 6
+Normal item expiring soon, 0, 9
+Normal item already expired, -1, 8
+Normal item at zero quality, 2, 0
+
+-------- day 2 --------
+name, sellIn, quality
++5 Dexterity Vest, 8, 18
+Elixir of the Mongoose, 3, 5
+Normal item expiring soon, -1, 7
+Normal item already expired, -2, 6
+Normal item at zero quality, 1, 0
+
+-------- day 3 --------
+name, sellIn, quality
++5 Dexterity Vest, 7, 17
+Elixir of the Mongoose, 2, 4
+Normal item expiring soon, -2, 5
+Normal item already expired, -3, 4
+Normal item at zero quality, 0, 0
+
+=== scenario: Aged Brie ===
+-------- day 0 --------
+name, sellIn, quality
+Aged Brie, 2, 0
+Aged Brie already expired, 0, 10
+Aged Brie near cap, 3, 49
+Aged Brie capped, 5, 50
+
+-------- day 1 --------
+name, sellIn, quality
+Aged Brie, 1, 1
+Aged Brie already expired, -1, 8
+Aged Brie near cap, 2, 48
+Aged Brie capped, 4, 49
+
+-------- day 2 --------
+name, sellIn, quality
+Aged Brie, 0, 2
+Aged Brie already expired, -2, 6
+Aged Brie near cap, 1, 47
+Aged Brie capped, 3, 48
+
+-------- day 3 --------
+name, sellIn, quality
+Aged Brie, -1, 4
+Aged Brie already expired, -3, 4
+Aged Brie near cap, 0, 46
+Aged Brie capped, 2, 47
+
+=== scenario: Backstage passes ===
+-------- day 0 --------
+name, sellIn, quality
+Backstage passes to a TAFKAL80ETC concert, 15, 20
+Backstage passes to a TAFKAL80ETC concert, 10, 20
+Backstage passes to a TAFKAL80ETC concert, 5, 20
+Backstage passes to a TAFKAL80ETC concert, 1, 20
+Backstage passes to a TAFKAL80ETC concert, 0, 20
+Backstage passes near cap, 5, 49
+
+-------- day 1 --------
+name, sellIn, quality
+Backstage passes to a TAFKAL80ETC concert, 14, 21
+Backstage passes to a TAFKAL80ETC concert, 9, 22
+Backstage passes to a TAFKAL80ETC concert, 4, 23
+Backstage passes to a TAFKAL80ETC concert, 0, 23
+Backstage passes to a TAFKAL80ETC concert, -1, 0
+Backstage passes near cap, 4, 48
+
+-------- day 2 --------
+name, sellIn, quality
+Backstage passes to a TAFKAL80ETC concert, 13, 22
+Backstage passes to a TAFKAL80ETC concert, 8, 24
+Backstage passes to a TAFKAL80ETC concert, 3, 26
+Backstage passes to a TAFKAL80ETC concert, -1, 0
+Backstage passes to a TAFKAL80ETC concert, -2, 0
+Backstage passes near cap, 3, 47
+
+-------- day 3 --------
+name, sellIn, quality
+Backstage passes to a TAFKAL80ETC concert, 12, 23
+Backstage passes to a TAFKAL80ETC concert, 7, 26
+Backstage passes to a TAFKAL80ETC concert, 2, 29
+Backstage passes to a TAFKAL80ETC concert, -2, 0
+Backstage passes to a TAFKAL80ETC concert, -3, 0
+Backstage passes near cap, 2, 46
+
+=== scenario: Sulfuras ===
+-------- day 0 --------
+name, sellIn, quality
+Sulfuras, Hand of Ragnaros, 5, 80
+Sulfuras, Hand of Ragnaros, 0, 80
+Sulfuras, Hand of Ragnaros, 5, 40
+
+-------- day 1 --------
+name, sellIn, quality
+Sulfuras, Hand of Ragnaros, 5, 80
+Sulfuras, Hand of Ragnaros, 0, 80
+Sulfuras, Hand of Ragnaros, 5, 40
+
+-------- day 2 --------
+name, sellIn, quality
+Sulfuras, Hand of Ragnaros, 5, 80
+Sulfuras, Hand of Ragnaros, 0, 80
+Sulfuras, Hand of Ragnaros, 5, 40
+
+-------- day 3 --------
+name, sellIn, quality
+Sulfuras, Hand of Ragnaros, 5, 80
+Sulfuras, Hand of Ragnaros, 0, 80
+Sulfuras, Hand of Ragnaros, 5, 40
+
+=== scenario: Conjured (non implemente) ===
+-------- day 0 --------
+name, sellIn, quality
+Conjured Mana Cake, 3, 6
+Conjured Mana Cake, 0, 6
+
+-------- day 1 --------
+name, sellIn, quality
+Conjured Mana Cake, 2, 5
+Conjured Mana Cake, -1, 4
+
+-------- day 2 --------
+name, sellIn, quality
+Conjured Mana Cake, 1, 4
+Conjured Mana Cake, -2, 2
+
+-------- day 3 --------
+name, sellIn, quality
+Conjured Mana Cake, 0, 3
+Conjured Mana Cake, -3, 0
+
+=== scenario: inventaire mixte ===
+-------- day 0 --------
+name, sellIn, quality
++5 Dexterity Vest, 10, 20
+Aged Brie, 2, 0
+Elixir of the Mongoose, 5, 7
+Sulfuras, Hand of Ragnaros, 0, 80
+Backstage passes to a TAFKAL80ETC concert, 10, 49
+Backstage passes to a TAFKAL80ETC concert, 5, 49
+Conjured Mana Cake, 3, 6
+
+-------- day 1 --------
+name, sellIn, quality
++5 Dexterity Vest, 9, 19
+Aged Brie, 1, 1
+Elixir of the Mongoose, 4, 6
+Sulfuras, Hand of Ragnaros, 0, 80
+Backstage passes to a TAFKAL80ETC concert, 9, 50
+Backstage passes to a TAFKAL80ETC concert, 4, 50
+Conjured Mana Cake, 2, 5
+
+-------- day 2 --------
+name, sellIn, quality
++5 Dexterity Vest, 8, 18
+Aged Brie, 0, 2
+Elixir of the Mongoose, 3, 5
+Sulfuras, Hand of Ragnaros, 0, 80
+Backstage passes to a TAFKAL80ETC concert, 8, 50
+Backstage passes to a TAFKAL80ETC concert, 3, 50
+Conjured Mana Cake, 1, 4
+
+-------- day 3 --------
+name, sellIn, quality
++5 Dexterity Vest, 7, 17
+Aged Brie, -1, 4
+Elixir of the Mongoose, 2, 4
+Sulfuras, Hand of Ragnaros, 0, 80
+Backstage passes to a TAFKAL80ETC concert, 7, 50
+Backstage passes to a TAFKAL80ETC concert, 2, 50
+Conjured Mana Cake, 0, 3
+
